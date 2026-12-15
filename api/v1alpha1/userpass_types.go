@@ -1,5 +1,5 @@
 /*
-Copyright 2025.
+Copyright 2026.
 
 Licensed under the Apache License, Version 2.0 (the "License");
 you may not use this file except in compliance with the License.
@@ -30,19 +30,9 @@ type UserPassSpec struct {
 	// The following markers will use OpenAPI v3 schema to validate the value
 	// More info: https://book.kubebuilder.io/reference/markers/crd-validation.html
 
-	// +kubebuilder:validation:Required
-	VaultServer *VaultOperatorInstance `json:"vaultOperator"`
-
-	// +kubebuilder:validation:Required
-	MountPath string `json:"mountPath"`
-	// +kubebuilder:validation:Required
-	Name string `json:"name"`
-	// +kubebuilder:default="change_me"
+	// foo is an example field of UserPass. Edit userpass_types.go to remove/update
 	// +optional
-	Password string `json:"password"`
-	// +kubebuilder:default:={"default"}
-	// +optional
-	Policies []string `json:"policies"`
+	Foo *string `json:"foo,omitempty"`
 }
 
 // UserPassStatus defines the observed state of UserPass.
@@ -66,19 +56,10 @@ type UserPassStatus struct {
 	// +listMapKey=type
 	// +optional
 	Conditions []metav1.Condition `json:"conditions,omitempty"`
-	// +optional
-	Synchronized string `json:"synchronized,omitempty"`
-	// +optional
-	Message string `json:"message,omitempty"`
-	// +optional
-	LastUpdateTime *metav1.Time `json:"lastUpdateTime,omitempty"`
 }
 
 // +kubebuilder:object:root=true
 // +kubebuilder:subresource:status
-// +kubebuilder:printcolumn:name="Synchronized",type=string,JSONPath=".status.synchronized",description="Current Policy Status"
-// +kubebuilder:printcolumn:name="Message",type=string,JSONPath=".status.message",description="Status message"
-// +kubebuilder:printcolumn:name="Last Update",type=date,JSONPath=".status.lastUpdateTime"
 
 // UserPass is the Schema for the userpasses API
 type UserPass struct {
@@ -86,7 +67,7 @@ type UserPass struct {
 
 	// metadata is a standard object metadata
 	// +optional
-	metav1.ObjectMeta `json:"metadata,omitzero"`
+	metav1.ObjectMeta `json:"metadata,omitempty,omitzero"`
 
 	// spec defines the desired state of UserPass
 	// +required
@@ -94,7 +75,7 @@ type UserPass struct {
 
 	// status defines the observed state of UserPass
 	// +optional
-	Status UserPassStatus `json:"status,omitzero"`
+	Status UserPassStatus `json:"status,omitempty,omitzero"`
 }
 
 // +kubebuilder:object:root=true
@@ -102,7 +83,7 @@ type UserPass struct {
 // UserPassList contains a list of UserPass
 type UserPassList struct {
 	metav1.TypeMeta `json:",inline"`
-	metav1.ListMeta `json:"metadata,omitzero"`
+	metav1.ListMeta `json:"metadata,omitempty"`
 	Items           []UserPass `json:"items"`
 }
 

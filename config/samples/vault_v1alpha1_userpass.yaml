@@ -1,12 +1,9 @@
 apiVersion: vault.ops.community.dev/v1alpha1
-kind: AuthMethod
+kind: UserPass
 metadata:
   labels:
     app.kubernetes.io/name: vault-operator
     app.kubernetes.io/managed-by: kustomize
-  name: authmethod-sample
+  name: userpass-sample
 spec:
-  vaultOperator:
-    name: vaultserver-sample
-  type: userpass
-  path: userpass_strange
+  # TODO(user): Add fields here

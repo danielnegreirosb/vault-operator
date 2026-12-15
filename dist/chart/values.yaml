@@ -3,7 +3,7 @@ controllerManager:
   replicas: 1
   container:
     image:
-      repository: docker.io/danielnegreiros/vault-operator
+      repository: controller
       tag: latest
     imagePullPolicy: IfNotPresent
     args:

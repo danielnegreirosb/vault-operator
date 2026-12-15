@@ -14,19 +14,7 @@ spec:
     singular: approle
   scope: Namespaced
   versions:
-  - additionalPrinterColumns:
-    - description: Current AppRole Status
-      jsonPath: .status.synchronized
-      name: Synchronized
-      type: string
-    - description: Status message
-      jsonPath: .status.message
-      name: Message
-      type: string
-    - jsonPath: .status.lastUpdateTime
-      name: Last Update
-      type: date
-    name: v1alpha1
+  - name: v1alpha1
     schema:
       openAPIV3Schema:
         description: AppRole is the Schema for the approles API
@@ -51,44 +39,10 @@ spec:
           spec:
             description: spec defines the desired state of AppRole
             properties:
-              export:
-                description: Export secret to namespace
-                properties:
-                  namespace:
-                    type: string
-                required:
-                - namespace
-                type: object
-              mount_path:
-                type: string
-              name:
-                type: string
-              policies:
-                default:
-                - default
-                items:
-                  type: string
-                type: array
-              secret_id_ttl:
-                default: 3600
-                type: integer
-              vaultOperator:
+              foo:
                 description: foo is an example field of AppRole. Edit approle_types.go
                   to remove/update
-                properties:
-                  name:
-                    type: string
-                  namespace:
-                    description: Namespace is the Kubernetes namespace where the Vault
-                      server runs.
-                    type: string
-                required:
-                - name
-                type: object
-            required:
-            - mount_path
-            - name
-            - vaultOperator
+                type: string
             type: object
           status:
             description: status defines the observed state of AppRole
@@ -162,13 +116,6 @@ spec:
                 x-kubernetes-list-map-keys:
                 - type
                 x-kubernetes-list-type: map
-              lastUpdateTime:
-                format: date-time
-                type: string
-              message:
-                type: string
-              synchronized:
-                type: string
             type: object
         required:
         - spec

@@ -6,7 +6,4 @@ metadata:
     app.kubernetes.io/managed-by: kustomize
   name: authmethod-sample
 spec:
-  vaultOperator:
-    name: vaultserver-sample
-  type: userpass
-  path: userpass
+  # TODO(user): Add fields here

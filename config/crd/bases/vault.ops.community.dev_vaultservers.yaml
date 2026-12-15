@@ -14,22 +14,7 @@ spec:
     singular: vaultserver
   scope: Namespaced
   versions:
-  - additionalPrinterColumns:
-    - description: Current Vault Integration Phase
-      jsonPath: .status.phase
-      name: Phase
-      type: string
-    - description: Status message
-      jsonPath: .status.message
-      name: Message
-      type: string
-    - jsonPath: .status.lastUpdateTime
-      name: Last Update
-      type: date
-    - jsonPath: .metadata.creationTimestamp
-      name: Age
-      type: date
-    name: v1alpha1
+  - name: v1alpha1
     schema:
       openAPIV3Schema:
         description: VaultServer is the Schema for the vaultservers API
@@ -54,37 +39,10 @@ spec:
           spec:
             description: spec defines the desired state of VaultServer
             properties:
-              autoUnlock:
-                default: true
-                description: AutoUnlock controls whether to automatically unseal Vault
-                  after initialization.
-                type: boolean
-              init:
-                default: true
-                description: Init controls whether to initialize Vault automatically
-                  on first start.
-                type: boolean
-              server:
-                description: Server contains the vault configuration
-                properties:
-                  namespace:
-                    description: Namespace is the Kubernetes namespace where the Vault
-                      server runs.
-                    type: string
-                  port:
-                    default: 8200
-                    description: Port is the port number for the Vault Server
-                    format: int32
-                    type: integer
-                  serviceName:
-                    description: ServiceName is the name of the Kubernetes Service
-                      exposing the Vault server.
-                    type: string
-                required:
-                - serviceName
-                type: object
-            required:
-            - server
+              foo:
+                description: foo is an example field of VaultServer. Edit vaultserver_types.go
+                  to remove/update
+                type: string
             type: object
           status:
             description: status defines the observed state of VaultServer
@@ -158,17 +116,6 @@ spec:
                 x-kubernetes-list-map-keys:
                 - type
                 x-kubernetes-list-type: map
-              lastUpdateTime:
-                description: LastUpdateTime records the last time the status was updated.
-                format: date-time
-                type: string
-              message:
-                description: Message provides a human-readable description of the
-                  current status.
-                type: string
-              phase:
-                description: Phase indicates current Vault operation phase
-                type: string
             type: object
         required:
         - spec

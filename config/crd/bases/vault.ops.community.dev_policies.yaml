@@ -14,19 +14,7 @@ spec:
     singular: policy
   scope: Namespaced
   versions:
-  - additionalPrinterColumns:
-    - description: Current Policy Status
-      jsonPath: .status.synchronized
-      name: Synchronized
-      type: string
-    - description: Status message
-      jsonPath: .status.message
-      name: Message
-      type: string
-    - jsonPath: .status.lastUpdateTime
-      name: Last Update
-      type: date
-    name: v1alpha1
+  - name: v1alpha1
     schema:
       openAPIV3Schema:
         description: Policy is the Schema for the policies API
@@ -51,29 +39,10 @@ spec:
           spec:
             description: spec defines the desired state of Policy
             properties:
-              name:
+              foo:
+                description: foo is an example field of Policy. Edit policy_types.go
+                  to remove/update
                 type: string
-              rules:
-                items:
-                  type: string
-                type: array
-              vaultOperator:
-                description: VaultInstance holds the vault Op instance for other obhects
-                  reference
-                properties:
-                  name:
-                    type: string
-                  namespace:
-                    description: Namespace is the Kubernetes namespace where the Vault
-                      server runs.
-                    type: string
-                required:
-                - name
-                type: object
-            required:
-            - name
-            - rules
-            - vaultOperator
             type: object
           status:
             description: status defines the observed state of Policy
@@ -147,13 +116,6 @@ spec:
                 x-kubernetes-list-map-keys:
                 - type
                 x-kubernetes-list-type: map
-              lastUpdateTime:
-                format: date-time
-                type: string
-              message:
-                type: string
-              synchronized:
-                type: string
             type: object
         required:
         - spec

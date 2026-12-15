@@ -1,5 +1,5 @@
 /*
-Copyright 2025.
+Copyright 2026.
 
 Licensed under the Apache License, Version 2.0 (the "License");
 you may not use this file except in compliance with the License.
@@ -30,13 +30,9 @@ type PolicySpec struct {
 	// The following markers will use OpenAPI v3 schema to validate the value
 	// More info: https://book.kubebuilder.io/reference/markers/crd-validation.html
 
-	// +kubebuilder:validation:Required
-	VaultServer *VaultOperatorInstance `json:"vaultOperator"`
-
-	// +kubebuilder:validation:Required
-	Name string `json:"name"`
-	// +kubebuilder:validation:Required
-	Rules []string `json:"rules"`
+	// foo is an example field of Policy. Edit policy_types.go to remove/update
+	// +optional
+	Foo *string `json:"foo,omitempty"`
 }
 
 // PolicyStatus defines the observed state of Policy.
@@ -60,20 +56,10 @@ type PolicyStatus struct {
 	// +listMapKey=type
 	// +optional
 	Conditions []metav1.Condition `json:"conditions,omitempty"`
-
-	// +optional
-	Synchronized string `json:"synchronized,omitempty"`
-	// +optional
-	Message string `json:"message,omitempty"`
-	// +optional
-	LastUpdateTime *metav1.Time `json:"lastUpdateTime,omitempty"`
 }
 
 // +kubebuilder:object:root=true
 // +kubebuilder:subresource:status
-// +kubebuilder:printcolumn:name="Synchronized",type=string,JSONPath=".status.synchronized",description="Current Policy Status"
-// +kubebuilder:printcolumn:name="Message",type=string,JSONPath=".status.message",description="Status message"
-// +kubebuilder:printcolumn:name="Last Update",type=date,JSONPath=".status.lastUpdateTime"
 
 // Policy is the Schema for the policies API
 type Policy struct {
