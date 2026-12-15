@@ -14,7 +14,19 @@ spec:
     singular: authmethod
   scope: Namespaced
   versions:
-  - name: v1alpha1
+  - additionalPrinterColumns:
+    - description: Current Status
+      jsonPath: .status.synchronized
+      name: Synchronized
+      type: string
+    - description: Status message
+      jsonPath: .status.message
+      name: Message
+      type: string
+    - jsonPath: .status.lastUpdateTime
+      name: Last Update
+      type: date
+    name: v1alpha1
     schema:
       openAPIV3Schema:
         description: AuthMethod is the Schema for the authmethods API
@@ -39,10 +51,27 @@ spec:
           spec:
             description: spec defines the desired state of AuthMethod
             properties:
-              foo:
-                description: foo is an example field of AuthMethod. Edit authmethod_types.go
-                  to remove/update
+              path:
                 type: string
+              type:
+                type: string
+              vaultOperator:
+                description: VaultInstance holds the vault Op instance for other obhects
+                  reference
+                properties:
+                  name:
+                    type: string
+                  namespace:
+                    description: Namespace is the Kubernetes namespace where the Vault
+                      server runs.
+                    type: string
+                required:
+                - name
+                type: object
+            required:
+            - path
+            - type
+            - vaultOperator
             type: object
           status:
             description: status defines the observed state of AuthMethod
@@ -116,6 +145,13 @@ spec:
                 x-kubernetes-list-map-keys:
                 - type
                 x-kubernetes-list-type: map
+              lastUpdateTime:
+                format: date-time
+                type: string
+              message:
+                type: string
+              synchronized:
+                type: string
             type: object
         required:
         - spec
