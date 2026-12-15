@@ -1,5 +1,3 @@
-<<<<<<< HEAD
-=======
 /*
 Copyright 2025.
 
@@ -16,7 +14,6 @@ See the License for the specific language governing permissions and
 limitations under the License.
 */
 
->>>>>>> tmp-original-15-12-26-09-32
 package controller
 
 import (
@@ -63,11 +60,7 @@ type AppRoleReconciler struct {
 // the user.
 //
 // For more details, check Reconcile and its Result here:
-<<<<<<< HEAD
-// - https://pkg.go.dev/sigs.k8s.io/controller-runtime@v0.25.0/pkg/reconcile
-=======
 // - https://pkg.go.dev/sigs.k8s.io/controller-runtime@v0.22.4/pkg/reconcile
->>>>>>> tmp-original-15-12-26-09-32
 func (r *AppRoleReconciler) Reconcile(ctx context.Context, req ctrl.Request) (ctrl.Result, error) {
 
 	logger := logf.FromContext(ctx)
