@@ -1,5 +1,5 @@
 /*
-Copyright 2026.
+Copyright 2025.
 
 Licensed under the Apache License, Version 2.0 (the "License");
 you may not use this file except in compliance with the License.
@@ -30,9 +30,34 @@ type VaultServerSpec struct {
 	// The following markers will use OpenAPI v3 schema to validate the value
 	// More info: https://book.kubebuilder.io/reference/markers/crd-validation.html
 
-	// foo is an example field of VaultServer. Edit vaultserver_types.go to remove/update
+	// Server contains the vault configuration
+	Server VaultServerConfig `json:"server"`
+
+	// Init controls whether to initialize Vault automatically on first start.
+	// +kubebuilder:default=true
 	// +optional
-	Foo *string `json:"foo,omitempty"`
+	Init *bool `json:"init,omitempty"`
+
+	// AutoUnlock controls whether to automatically unseal Vault after initialization.
+	// +kubebuilder:default=true
+	// +optional
+	AutoUnlock *bool `json:"autoUnlock,omitempty"`
+}
+
+// VaultServerConfig holds the connection and exposure configuration for Vault.
+type VaultServerConfig struct {
+	// ServiceName is the name of the Kubernetes Service exposing the Vault server.
+	// +kubebuilder:validation:Required
+	ServiceName string `json:"serviceName"`
+
+	// Port is the port number for the Vault Server
+	// +kubebuilder:default=8200
+	// +optional
+	Port int32 `json:"port,omitempty"`
+
+	// Namespace is the Kubernetes namespace where the Vault server runs.
+	// +optional
+	Namespace string `json:"namespace,omitempty"`
 }
 
 // VaultServerStatus defines the observed state of VaultServer.
@@ -56,10 +81,26 @@ type VaultServerStatus struct {
 	// +listMapKey=type
 	// +optional
 	Conditions []metav1.Condition `json:"conditions,omitempty"`
+
+	// Phase indicates current Vault operation phase
+	// +optional
+	Phase string `json:"phase,omitempty"`
+
+	// Message provides a human-readable description of the current status.
+	// +optional
+	Message string `json:"message,omitempty"`
+
+	// LastUpdateTime records the last time the status was updated.
+	// +optional
+	LastUpdateTime *metav1.Time `json:"lastUpdateTime,omitempty"`
 }
 
 // +kubebuilder:object:root=true
 // +kubebuilder:subresource:status
+// +kubebuilder:printcolumn:name="Phase",type=string,JSONPath=".status.phase",description="Current Vault Integration Phase"
+// +kubebuilder:printcolumn:name="Message",type=string,JSONPath=".status.message",description="Status message"
+// +kubebuilder:printcolumn:name="Last Update",type=date,JSONPath=".status.lastUpdateTime"
+// +kubebuilder:printcolumn:name="Age",type=date,JSONPath=".metadata.creationTimestamp"
 
 // VaultServer is the Schema for the vaultservers API
 type VaultServer struct {
@@ -85,6 +126,15 @@ type VaultServerList struct {
 	metav1.TypeMeta `json:",inline"`
 	metav1.ListMeta `json:"metadata,omitempty"`
 	Items           []VaultServer `json:"items"`
+}
+
+// VaultInstance holds the vault Op instance for other obhects reference
+type VaultOperatorInstance struct {
+	// +kubebuilder:validation:Required
+	Name string `json:"name"`
+	// Namespace is the Kubernetes namespace where the Vault server runs.
+	// +optional
+	Namespace string `json:"namespace,omitempty"`
 }
 
 func init() {
