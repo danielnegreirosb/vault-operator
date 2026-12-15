@@ -3,13 +3,6 @@ module github.com/danielnegreiros/vault-operator
 go 1.26.0
 
 require (
-<<<<<<< HEAD
-	github.com/onsi/ginkgo/v2 v2.27.4
-	github.com/onsi/gomega v1.39.0
-	k8s.io/apimachinery v0.37.0
-	k8s.io/client-go v0.37.0
-	sigs.k8s.io/controller-runtime v0.25.0
-=======
 	github.com/hashicorp/vault-client-go v0.4.3
 	github.com/hashicorp/vault/api v1.22.0
 	github.com/onsi/ginkgo/v2 v2.22.0
@@ -19,7 +12,6 @@ require (
 	k8s.io/apimachinery v0.34.0
 	k8s.io/client-go v0.34.0
 	sigs.k8s.io/controller-runtime v0.22.1
->>>>>>> tmp-original-15-12-26-09-32
 )
 
 require (
