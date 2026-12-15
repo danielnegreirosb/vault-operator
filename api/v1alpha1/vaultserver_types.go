@@ -18,6 +18,7 @@ package v1alpha1
 
 import (
 	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
+	"k8s.io/apimachinery/pkg/runtime"
 )
 
 // EDIT THIS FILE!  THIS IS SCAFFOLDING FOR YOU TO OWN!
@@ -108,7 +109,7 @@ type VaultServer struct {
 
 	// metadata is a standard object metadata
 	// +optional
-	metav1.ObjectMeta `json:"metadata,omitempty,omitzero"`
+	metav1.ObjectMeta `json:"metadata,omitzero"`
 
 	// spec defines the desired state of VaultServer
 	// +required
@@ -116,7 +117,7 @@ type VaultServer struct {
 
 	// status defines the observed state of VaultServer
 	// +optional
-	Status VaultServerStatus `json:"status,omitempty,omitzero"`
+	Status VaultServerStatus `json:"status,omitzero"`
 }
 
 // +kubebuilder:object:root=true
@@ -124,7 +125,7 @@ type VaultServer struct {
 // VaultServerList contains a list of VaultServer
 type VaultServerList struct {
 	metav1.TypeMeta `json:",inline"`
-	metav1.ListMeta `json:"metadata,omitempty"`
+	metav1.ListMeta `json:"metadata,omitzero"`
 	Items           []VaultServer `json:"items"`
 }
 
@@ -138,5 +139,8 @@ type VaultOperatorInstance struct {
 }
 
 func init() {
-	SchemeBuilder.Register(&VaultServer{}, &VaultServerList{})
+	SchemeBuilder.Register(func(s *runtime.Scheme) error {
+		s.AddKnownTypes(SchemeGroupVersion, &VaultServer{}, &VaultServerList{})
+		return nil
+	})
 }

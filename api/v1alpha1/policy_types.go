@@ -18,6 +18,7 @@ package v1alpha1
 
 import (
 	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
+	"k8s.io/apimachinery/pkg/runtime"
 )
 
 // EDIT THIS FILE!  THIS IS SCAFFOLDING FOR YOU TO OWN!
@@ -81,7 +82,7 @@ type Policy struct {
 
 	// metadata is a standard object metadata
 	// +optional
-	metav1.ObjectMeta `json:"metadata,omitempty,omitzero"`
+	metav1.ObjectMeta `json:"metadata,omitzero"`
 
 	// spec defines the desired state of Policy
 	// +required
@@ -89,7 +90,7 @@ type Policy struct {
 
 	// status defines the observed state of Policy
 	// +optional
-	Status PolicyStatus `json:"status,omitempty,omitzero"`
+	Status PolicyStatus `json:"status,omitzero"`
 }
 
 // +kubebuilder:object:root=true
@@ -97,10 +98,13 @@ type Policy struct {
 // PolicyList contains a list of Policy
 type PolicyList struct {
 	metav1.TypeMeta `json:",inline"`
-	metav1.ListMeta `json:"metadata,omitempty"`
+	metav1.ListMeta `json:"metadata,omitzero"`
 	Items           []Policy `json:"items"`
 }
 
 func init() {
-	SchemeBuilder.Register(&Policy{}, &PolicyList{})
+	SchemeBuilder.Register(func(s *runtime.Scheme) error {
+		s.AddKnownTypes(SchemeGroupVersion, &Policy{}, &PolicyList{})
+		return nil
+	})
 }
